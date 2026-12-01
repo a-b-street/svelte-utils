@@ -27,7 +27,7 @@ export function overpassQueryForPolygon(
   return `(nwr(${filter}); node(w)->.x; <;); out meta;`;
 }
 
-const defaultServer = "https://overpass-api.de/api/";
+export const defaultServer = "https://overpass-api.de/api/";
 // https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances
 export const overpassServers = [
   "https://overpass-api.de/api/",
@@ -39,6 +39,10 @@ export const overpassServers = [
 export const overpassServer = localStorageStore(
   "overpass-server",
   defaultServer,
+);
+export const customOverpassServers = localStorageStore<string[]>(
+  "custom-overpass-servers",
+  [],
 );
 export const saveCopy = localStorageStore("save-osm-copy", false);
 
